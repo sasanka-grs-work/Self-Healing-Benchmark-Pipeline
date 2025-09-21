@@ -1,0 +1,7 @@
+streamlit
+streamlit-ace
+azure-identity
+azure-kusto-data
+azure-ai-projects
+difflib2
+subprocess-run

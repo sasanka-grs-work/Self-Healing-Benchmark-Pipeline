@@ -1,0 +1,215 @@
+{
+  "id": "Test_Expt_1_adityaa.ExecutionGoal.json",
+  "created": "2023-01-03T14:59:48.9173232Z",
+  "lastModified": "2025-06-11T22:27:44.547486Z",
+  "definition": {
+    "experimentName": "Test_Expt_1_adityaa",
+    "description": "Test_Expt_1_adityaa",
+    "parameters": {},
+    "metadata": {
+      "experimentType": "QoS",
+      "teamName": "CRC AIR",
+      "owner": "adityaa@microsoft.com;sasankagrs@microsoft.com",
+      "templateOwner": "adityaa@microsoft.com",
+      "monitoringEnabled": true,
+      "tenantId": "72f988bf-86f1-41af-91ab-2d7cd011db47",
+      "version": "2021-01-01",
+      "revision": "QoS_2024-07-17",
+      "experiment.name": "Test_Expt_1_adityaa",
+      "payload": "QoS",
+      "payloadType": "QoS",
+      "payloadPFVersion": "QoS",
+      "payloadVersion": "QoS"
+    },
+    "targetGoals": [
+      {
+        "name": "Test_Expt_1_adityaa_PERF-CPU-GEEKBENCH_win-x64",
+        "enabled": false,
+        "preconditions": [
+          {
+            "type": "Juno.Scheduler.Preconditions.TimerTriggerProvider",
+            "parameters": {
+              "cronExpression": "*/2 * * * *"
+            }
+          },
+          {
+            "type": "Juno.Scheduler.Preconditions.InProgressExperimentsProvider",
+            "parameters": {
+              "targetExperimentInstances": 1
+            }
+          },
+          {
+            "type": "Juno.Scheduler.Preconditions.SuccessfulExperimentsProvider",
+            "parameters": {
+              "targetExperimentInstances": 1
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "Juno.Scheduler.Actions.CreateExperimentProvider",
+            "parameters": {
+              "metadata.experimentType": "QoS",
+              "metadata.generation": "Gen6",
+              "metadata.nodeCpuId": "50654",
+              "metadata.payload": "QoS",
+              "metadata.payloadType": "QoS",
+              "metadata.workload": "PERF-CPU-GEEKBENCH",
+              "metadata.workloadType": "VirtualClient",
+              "metadata.revision": "1",
+              "regions": "Central US,West US",
+              "vmCount": 1,
+              "vmSku": "Standard_D2_v3",
+              "osPublisher": "MicrosoftWindowsServer",
+              "osOffer": "WindowsServer",
+              "osSku": "2019-Datacenter",
+              "osVersion": "latest",
+              "dataDiskCount": 2,
+              "dataDiskSizeInGB": 32,
+              "diskSku": "Standard_LRS",
+              "gaVersion": "6.1.3036.1836",
+              "gaPlatform": "win-x64",
+              "gaCertificate": "juno-prod01-guestagent",
+              "vcVersion": "1.16.3008.1689",
+              "vcCommandArguments": "--profile=PERF-CPU-GEEKBENCH.json --system=Juno",
+              "vcDuration": "00.01:00:00",
+              "vcTimeout": "00.01:30:00",
+              "vcTimeoutMinStepsSucceeded": 1,
+              "vcPackageStore": "[secret:keyvault]=VirtualClientPackagesConnection",
+              "vcEventHubStore": "[secret:keyvault]=VirtualClientEventHubConnection",
+              "vcCertificatesToInstall": "virtualclient-prod01",
+              "vcFeatureFlag": "CertificateSupport"
+            }
+          }
+        ]
+      }
+    ],
+    "controlGoals": [
+      {
+        "name": "executionGoalOFR",
+        "preconditions": [
+          {
+            "type": "Juno.Scheduler.Preconditions.JunoExperimentGoalOFRPreconditionProvider",
+            "parameters": {
+              "experimentOFRThreshold": 40
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "Juno.Scheduler.Actions.JunoExecutionGoalDisableProvider",
+            "parameters": {}
+          }
+        ]
+      }
+    ],
+    "experiment": {
+      "$schema": "https://junoprod01execution.azurewebsites.net",
+      "contentVersion": "1.0.0",
+      "name": "$.parameters.experiment.name",
+      "description": "Perform an A/B experiment with microcode treatment with VC workload on Windows VM.",
+      "metadata": {
+        "experimentType": "$.parameters.metadata.experimentType",
+        "generation": "$.parameters.metadata.generation",
+        "nodeCpuId": "$.parameters.metadata.nodeCpuId",
+        "payload": "$.parameters.metadata.payload",
+        "workload": "$.parameters.metadata.workload",
+        "workloadType": "$.parameters.metadata.workloadType",
+        "workloadVersion": "$.parameters.vcVersion",
+        "impactType": "None",
+        "revision": "$.parameters.metadata.revision",
+        "tenantId": "72f988bf-86f1-41af-91ab-2d7cd011db47",
+        "enableDiagnostics": true
+      },
+      "parameters": {},
+      "workflow": [
+        {
+          "type": "Juno.Execution.Providers.Environment.EnvironmentSelectionProvider",
+          "name": "Select Environment Nodes",
+          "description": "Select nodes in the Azure fleet that can support the requirements of the experiment.",
+          "group": "*",
+          "parameters": {
+            "requiredInstances": 21,
+            "includeVmSku": "Standard_D2_v3",
+            "includeRegion": "$.parameters.regions",
+            "excludeSubscription": "6f5ce363-93e6-4cea-aaeb-3a30e27bd653"
+          }
+        },
+        {
+          "type": "Juno.Execution.Providers.Environment.ArmVmProvider",
+          "name": "Create Virtual Machines for Group A",
+          "description": "Create virtual machines to run customer-representative workloads for experiment Group A.",
+          "group": "Group A",
+          "parameters": {
+            "osDiskStorageAccountType": "$.parameters.diskSku",
+            "osPublisher": "$.parameters.osPublisher",
+            "osOffer": "$.parameters.osOffer",
+            "osSku": "$.parameters.osSku",
+            "osVersion": "$.parameters.osVersion",
+            "dataDiskCount": "$.parameters.dataDiskCount",
+            "dataDiskSizeInGB": "$.parameters.dataDiskSizeInGB",
+            "dataDiskSku": "$.parameters.diskSku",
+            "dataDiskStorageAccountType": "$.parameters.diskSku",
+            "vmSize": "$.parameters.vmSku",
+            "vmCount": "$.parameters.vmCount",
+            "useTipSession": false,
+            "platform": "$.parameters.gaPlatform",
+            "regions": "$.parameters.regions"
+          }
+        },
+        {
+          "type": "Juno.Execution.Providers.Environment.InstallGuestAgentProvider",
+          "name": "Install Juno Guest Agent",
+          "description": "Installs the Juno Guest agent on the VMs for group A.",
+          "group": "Group A",
+          "parameters": {
+            "packageVersion": "$.parameters.gaVersion",
+            "platform": "$.parameters.gaPlatform",
+            "timeout": "00.01:00:00"
+          }
+        },
+        {
+          "type": "Juno.Execution.Providers.Workloads.VirtualClientWorkloadProvider",
+          "name": "Run Workload(s)",
+          "description": "Run customer-representative workloads on the VMs in Group A",
+          "group": "Group A",
+          "parameters": {
+            "packageVersion": "$.parameters.vcVersion",
+            "platform": "$.parameters.gaPlatform",
+            "commandArguments": "$.parameters.vcCommandArguments",
+            "duration": "$.parameters.vcDuration",
+            "timeout": "$.parameters.vcTimeout",
+            "timeoutMinStepsSucceeded": "$.parameters.vcTimeoutMinStepsSucceeded",
+            "packageStore": "$.parameters.vcPackageStore",
+            "eventHubConnectionString": "$.parameters.vcEventHubStore",
+            "certificateNames": "$.parameters.vcCertificatesToInstall",
+            "featureFlag": "$.parameters.vcFeatureFlag"
+          },
+          "dependencies": [
+            {
+              "type": "Juno.Execution.Providers.Dependencies.NuGetPackageProvider",
+              "name": "Virtual Client NuGet Package",
+              "description": "Download the Virtual Client NuGet package to the VM.",
+              "group": "Group A",
+              "parameters": {
+                "feedUri": "https://msazure.pkgs.visualstudio.com/_packaging/CRC/nuget/v3/index.json",
+                "packageName": "VirtualClient",
+                "packageVersion": "$.parameters.vcVersion",
+                "personalAccessToken": "[secret:keyvault]=NuGetAccessToken"
+              }
+            }
+          ]
+        },
+        {
+          "type": "Juno.Execution.Providers.Environment.ArmVmCleanupProvider",
+          "name": "Cleanup VM Resources",
+          "description": "Cleanup VMs and related Azure subscription resources.",
+          "group": "Group A",
+          "parameters": {
+            "timeout": "00.02:00:00"
+          }
+        }
+      ]
+    }
+  }
+}

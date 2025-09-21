@@ -1,0 +1,91 @@
+```diff
+--- Original Execution Goal
++++ Updated Execution Goal
+@@
+         {
+           "type": "Juno.Execution.Providers.Environment.InstallGuestAgentProvider",
+           "name": "Install Juno Guest Agent",
+           "description": "Installs the Juno Guest agent on the VMs for group A.",
+           "group": "Group A",
+           "parameters": {
+-            "packageVersion": "$.parameters.gaVersion",
+-            "platform": "$.parameters.gaPlatform",
+-            "timeout": "00.01:00:00"
++            "packageVersion": "6.1.2759.1571",
++            "platform": "$.parameters.gaPlatform",
++            "timeout": "00.01:00:00"
+           }
+         },
+@@
+-        {
+-          "type": "Juno.Scheduler.Actions.CreateExperimentProvider",
+-          "parameters": {
+-            "metadata.experimentType": "QoS",
+-            "metadata.generation": "Gen6",
+-            "metadata.nodeCpuId": "50654",
+-            "metadata.payload": "QoS",
+-            "metadata.payloadType": "QoS",
+-            "metadata.workload": "PERF-CPU-GEEKBENCH",
+-            "metadata.workloadType": "VirtualClient",
+-            "metadata.revision": "1",
+-            "regions": "Central US,West US",
+-            "vmCount": 1,
+-            "vmSku": "Standard_D2_v3",
+-            "osPublisher": "MicrosoftWindowsServer",
+-            "osOffer": "WindowsServer",
+-            "osSku": "2019-Datacenter",
+-            "osVersion": "latest",
+-            "dataDiskCount": 2,
+-            "dataDiskSizeInGB": 32,
+-            "diskSku": "Standard_LRS",
+-            "gaVersion": "6.1.3036.1836",
+-            "gaPlatform": "win-x64",
+-            "gaCertificate": "juno-prod01-guestagent",
+-            "vcVersion": "1.16.3008.1689",
+-            "vcCommandArguments": "--profile=PERF-CPU-GEEKBENCH.json --system=Juno",
+-            "vcDuration": "00.01:00:00",
+-            "vcTimeout": "00.01:30:00",
+-            "vcTimeoutMinStepsSucceeded": 1,
+-            "vcPackageStore": "[secret:keyvault]=VirtualClientPackagesConnection",
+-            "vcEventHubStore": "[secret:keyvault]=VirtualClientEventHubConnection",
+-            "vcCertificatesToInstall": "virtualclient-prod01",
+-            "vcFeatureFlag": "CertificateSupport"
+-          }
+-        }
++        {
++          "type": "Juno.Scheduler.Actions.CreateExperimentProvider",
++          "parameters": {
++            "metadata.experimentType": "QoS",
++            "metadata.generation": "Gen6",
++            "metadata.nodeCpuId": "50654",
++            "metadata.payload": "QoS",
++            "metadata.payloadType": "QoS",
++            "metadata.workload": "PERF-CPU-GEEKBENCH",
++            "metadata.workloadType": "VirtualClient",
++            "metadata.revision": "1",
++            "regions": "Central US,West US",
++            "vmCount": 1,
++            "vmSku": "Standard_D2_v3",
++            "osPublisher": "MicrosoftWindowsServer",
++            "osOffer": "WindowsServer",
++            "osSku": "2019-Datacenter",
++            "osVersion": "latest",
++            "dataDiskCount": 2,
++            "dataDiskSizeInGB": 32,
++            "diskSku": "Standard_LRS",
++            "gaVersion": "6.1.2759.1571",
++            "gaPlatform": "win-x64",
++            "gaCertificate": "juno-prod01-guestagent",
++            "vcVersion": "1.16.3008.1689",
++            "vcCommandArguments": "--profile=PERF-CPU-GEEKBENCH.json --system=Juno",
++            "vcDuration": "00.01:00:00",
++            "vcTimeout": "00.01:30:00",
++            "vcTimeoutMinStepsSucceeded": 1,
++            "vcPackageStore": "[secret:keyvault]=VirtualClientPackagesConnection",
++            "vcEventHubStore": "[secret:keyvault]=VirtualClientEventHubConnection",
++            "vcCertificatesToInstall": "virtualclient-prod01",
++            "vcFeatureFlag": "CertificateSupport"
++          }
++        }
+```
+The Juno Guest Agent version was updated to the current stable version 6.1.2759.1571 as recommended in the TSG for this failure type to resolve the installation timeout issue caused by version mismatch【4:0†TSG-Juno Guest Agent installation failed.md】【4:1†README.md】.
